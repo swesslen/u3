@@ -53,9 +53,7 @@ public class CustomBikeFrame extends JFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        /*
-           TODO: Skapa ny motorcykel här och spara den.
-            */
+
         if(e.getSource() == saveButton){
             String engineSize = (String) engineSizeBox.getSelectedItem();
             String type = (String) typeBox.getSelectedItem();
