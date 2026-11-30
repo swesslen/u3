@@ -1,18 +1,16 @@
 package controller;
 
 //only imports what is strictly necessary from view-package
+import Model.*;
 import view.CustomBikeFrame;
 import view.MainFrame;
 import view.ButtonType;
-import Model.Motorcycle;
-import Model.EngineSize;
-import Model.McType;
-import Model.Colour;
 
 public class Controller {
     private MainFrame view;
     private CustomBikeFrame newBikeType;
     private ButtonType currentLeftMenu = ButtonType.NoChoice;
+    private AvailableMotorcycles availableMotorcycles;
     private String [] mcMenuString; // for test purposes only
     private String [] accessoriesMenuString; // for test purposes only
     private String [] orderHistoryMenuString; // for test purposes only
@@ -22,6 +20,7 @@ public class Controller {
     private int nbrOfOrders = 0; // for test purposes only
 
     public Controller() {
+        availableMotorcycles = new AvailableMotorcycles();
         view = new MainFrame(1000, 500, this);
         loadStringTestValues(); //for test purposes - remove when not needed more
         view.enableAllButtons();
@@ -121,7 +120,7 @@ public class Controller {
 
     public void setToMotorcycleMenu() {
         currentLeftMenu = ButtonType.Motorcycles;
-        view.populateLeftPanel(mcMenuString);
+        view.populateLeftPanel(availableMotorcycles.getMotorcycleList());
         view.populateRightPanel(currentOrderArray); //update left panel with new item - this takes a shortcut in updating the entire information in the panel not just adds to the end
         view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
         view.enableAllButtons();
@@ -204,7 +203,12 @@ public class Controller {
                 EngineSize.valueOf("cc_" + engineSize.replace("cc", "")),
                 McType.valueOf(type),
                 Colour.valueOf(primaryColour),
-                Colour.valueOf(secondaryColour));
+                Colour.valueOf(secondaryColour)
+        );
+
+        availableMotorcycles.addMotorcycle(mc);
+
+        setToMotorcycleMenu();
 
     }
 

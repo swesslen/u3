@@ -63,4 +63,12 @@ public class Motorcycle {
                 + primaryColour.getPrice()
                 + secondaryColour.getPrice();
     }
+
+    @Override
+    public String toString() {
+        return engineSize + ", " + type
+                + ", " + primaryColour
+                + ", " + secondaryColour
+                + ", Price: " + getTotalPrice();
+    }
 }
