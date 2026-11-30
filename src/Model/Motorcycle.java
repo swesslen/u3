@@ -5,7 +5,6 @@ public class Motorcycle {
     private McType type;
     private Colour primaryColour;
     private Colour secondaryColour;
-    private int totalPrice;
 
     public Motorcycle() {
         engineSize = EngineSize.cc_50;

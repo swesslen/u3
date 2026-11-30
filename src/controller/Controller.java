@@ -4,6 +4,10 @@ package controller;
 import view.CustomBikeFrame;
 import view.MainFrame;
 import view.ButtonType;
+import Model.Motorcycle;
+import Model.EngineSize;
+import Model.McType;
+import Model.Colour;
 
 public class Controller {
     private MainFrame view;
@@ -159,6 +163,49 @@ public class Controller {
         view.enableAllButtons();
         view.disableAddMenuButton();
         view.disableViewSelectedOrderButton();
+    }
+    /*
+    Gets all values to controller from model enumerations.
+    For GUI functions.
+     */
+    public String[] getEngineSizes(){
+        EngineSize[] sizes = EngineSize.values();
+        String[] result = new String[sizes.length];
+
+        for (int i = 0; i < sizes.length; i++){
+            result[i] = sizes[i].toString();
+        }
+        return result;
+    }
+    public String[] getMcType(){
+        McType[] types = McType.values();
+        String[] result = new String[types.length];
+
+        for (int i = 0; i < types.length; i++){
+            result[i] = types[i].toString();
+        }
+        return result;
+    }
+    public String[] getColour(){
+        Colour[] colours = Colour.values();
+        String[] result = new String[colours.length];
+
+        for (int i = 0; i < colours.length; i++){
+            result[i] = colours[i].toString();
+        }
+        return result;
+    }
+
+    public void createMotorcycle(String engineSize,
+                                 String type,
+                                 String primaryColour,
+                                 String secondaryColour){
+        Motorcycle mc = new Motorcycle(
+                EngineSize.valueOf("cc_" + engineSize.replace("cc", "")),
+                McType.valueOf(type),
+                Colour.valueOf(primaryColour),
+                Colour.valueOf(secondaryColour));
+
     }
 
 
