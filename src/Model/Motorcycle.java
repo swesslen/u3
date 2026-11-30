@@ -16,15 +16,14 @@ public class Motorcycle {
         type = "naked";
         primaryColour = "unpainted";
         secondaryColour = "unpainted";
-        totalPrice = setTotalPrice(engineSizePrice, typePrice, primaryColourPrice, secondaryColourPrice);
+        totalPrice = 16000;
     }
 
     public Motorcycle(
             String engineSize,
             String type,
             String primaryColour,
-            String secondaryColour,
-            double price
+            String secondaryColour
     ) {
         setEngineSize(engineSize);
         setType(type);
@@ -33,10 +32,11 @@ public class Motorcycle {
         setTotalPrice(engineSizePrice, typePrice, primaryColourPrice, secondaryColourPrice);
     }
 
-    public String setEngineSize(String engineSize) {
+    public void setEngineSize(String engineSize) {
         if(engineSize.equals("50")){
             this.engineSize = engineSize;
             this.engineSizePrice = 1000;
+
 
         } else if(engineSize.equals("125")){
             this.engineSize = engineSize;
@@ -65,7 +65,7 @@ public class Motorcycle {
         }
     }
 
-    public String setType(String type) {
+    public void setType(String type) {
         if(type.equals("naked")){
             this.type = type;
             this.typePrice = 15000;
@@ -96,7 +96,7 @@ public class Motorcycle {
         }
     }
 
-    public String setPrimaryColour(String primaryColour) {
+    public void setPrimaryColour(String primaryColour) {
         if(primaryColour.equals("unpainted")){
             this.primaryColour = primaryColour;
             this.primaryColourPrice = 0;
@@ -129,7 +129,7 @@ public class Motorcycle {
 
     }
 
-    public String setSecondaryColour(String secondaryColour) {
+    public void setSecondaryColour(String secondaryColour) {
         if(secondaryColour.equals("unpainted")){
             this.secondaryColour = secondaryColour;
             this.secondaryColourPrice = 0;
@@ -161,7 +161,7 @@ public class Motorcycle {
         }
     }
 
-    public int setTotalPrice(int engineSizePrice, int typePrice, int primaryColourPrice, int secondaryColourPrice) {
+    public void setTotalPrice(int engineSizePrice, int typePrice, int primaryColourPrice, int secondaryColourPrice) {
         this.totalPrice = engineSizePrice + typePrice + primaryColourPrice + secondaryColourPrice;
     }
 
