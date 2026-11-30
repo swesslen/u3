@@ -16,7 +16,7 @@ public class Controller {
     private String [] orderHistoryMenuString; // for test purposes only
     private String [] order1Simulation; // for test purposes only
     private String [] currentOrderArray; // for test purposes only
-    private double costCurrentOrder = 0; // for test purposes only
+    private double costCurrentOrder = 0;
     private int nbrOfOrders = 0; // for test purposes only
 
     public Controller() {
@@ -91,17 +91,19 @@ public class Controller {
     public void addItemToOrder(int selectionIndex) {
         System.out.println("Index selection left panel: " + selectionIndex); //for test purposes  - remove when not needed
 
-        if (selectionIndex != -1){ // if something is selected in the left menu list
+        if (selectionIndex != -1 && nbrOfOrders < currentOrderArray.length){ // if something is selected in the left menu list
             switch (currentLeftMenu) { //This might need to change depending on architecture
                 case Motorcycles:
-                    currentOrderArray[nbrOfOrders] = mcMenuString[selectionIndex].toString(); //for test purposes - needs to be replaced with solution of finding chosen menu item matching architecture for model
+                    Motorcycle mc = availableMotorcycles.getMotorcycle(selectionIndex);
+                    currentOrderArray[nbrOfOrders] = mc.toString();
+                    costCurrentOrder += mc.getTotalPrice();
                     break;
                 case Accessories:
                     currentOrderArray[nbrOfOrders] = accessoriesMenuString[selectionIndex].toString(); //see comment for case above
                     break;
             }
             nbrOfOrders++; //for test purposes - need to be removed or changed when model for handling orders is implemented
-            costCurrentOrder = costCurrentOrder + 100; //for test purposes - replace with calculation of cost when how orders are handled is implemented in model
+            // costCurrentOrder = costCurrentOrder + 100; //for test purposes - replace with calculation of cost when how orders are handled is implemented in model
             view.populateRightPanel(currentOrderArray); //update left panel with new item - this takes a shortcut in updating the entire information in the panel not just adds to the end
             view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
         }
