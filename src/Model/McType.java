@@ -1,4 +1,4 @@
-package view;
+package Model;
 
 public enum McType {
     Naked,
