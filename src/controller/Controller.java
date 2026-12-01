@@ -11,6 +11,7 @@ public class Controller {
     private CustomBikeFrame newBikeType;
     private ButtonType currentLeftMenu = ButtonType.NoChoice;
     private AvailableMotorcycles availableMotorcycles;
+    private AvailableAccessories availableAccessories;
     private String [] mcMenuString; // for test purposes only
     private String [] accessoriesMenuString; // for test purposes only
     private String [] orderHistoryMenuString; // for test purposes only
@@ -21,6 +22,7 @@ public class Controller {
 
     public Controller() {
         availableMotorcycles = new AvailableMotorcycles();
+        availableAccessories = new AvailableAccessories();
         view = new MainFrame(1000, 500, this);
         loadStringTestValues(); //for test purposes - remove when not needed more
         view.enableAllButtons();
@@ -215,6 +217,17 @@ public class Controller {
         setToMotorcycleMenu();
 
     }
+    
+
+    Accessories helmet = new Accessories(AccessoriesList.Helmet.getPrice(), AccessoriesList.Helmet.getName());
+    Accessories sidebag = new Accessories(AccessoriesList.Sidebag.getPrice(), AccessoriesList.Sidebag.getName());
+    Accessories gloves = new Accessories(AccessoriesList.Gloves.getPrice(), AccessoriesList.Gloves.getName());
+    Accessories backprotection = new Accessories(AccessoriesList.Backprotection.getPrice(), AccessoriesList.Backprotection.getName());
+    Accessories backpack = new Accessories(AccessoriesList.Backpack.getPrice(), AccessoriesList.Backpack.getName());
+    Accessories boots = new Accessories(AccessoriesList.Boots.getPrice(), AccessoriesList.Boots.getName());
+    Accessories jacket = new Accessories(AccessoriesList.Jacket.getPrice(), AccessoriesList.Jacket.getName());
+    Accessories pants = new Accessories(AccessoriesList.Pants.getPrice(), AccessoriesList.Pants.getName());
+
 
 
 }
