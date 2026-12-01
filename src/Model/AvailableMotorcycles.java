@@ -5,7 +5,7 @@ public class AvailableMotorcycles {
     private int count;
 
     public AvailableMotorcycles() {
-        motorcycles = new Motorcycle[100];
+        motorcycles = new Motorcycle[10];
         count = 0;
     }
 
@@ -17,7 +17,7 @@ public class AvailableMotorcycles {
     }
 
     public Motorcycle getMotorcycle(int index) {
-        return  motorcycles[index];
+        return motorcycles[index];
     }
 
     public String[] getMotorcycleList() {
