@@ -70,8 +70,8 @@ public class Motorcycle extends Products {
     @Override
     public String toString() {
         return engineSize + ", " + type
-                + ", " + primaryColour
-                + ", " + secondaryColour
-                + ", Price: " + getTotalPrice();
+                + ", primary: " + primaryColour
+                + ", secondary: " + secondaryColour
+                + ", " + getTotalPrice() + " kr";
     }
 }
