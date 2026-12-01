@@ -31,5 +31,8 @@ public class AvailableAccessories {
         return result;
     }
 
+    Accessories item1 = new Accessories(AccessoriesList.Helmet.getPrice(), AccessoriesList.Helmet.getName());
+    Accessories item2 = new Accessories(AccessoriesList.Sidebag.getPrice(), AccessoriesList.Sidebag.getName());
+    
 
 }
