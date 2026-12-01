@@ -17,7 +17,14 @@ public class AvailableProducts {
     }
 
     public Motorcycle getMotorcycle(int index) {
-        return getMotorcycleList()[index];
+        int length = getMotorcycleList().length;
+        Motorcycle[] motorcycles = new Motorcycle[length];
+
+        for (int i = 0; i < length; i++) {
+            if (i == index) {
+                return motorcycles[index];
+            }
+        }
     }
 
     public String[] getMotorcycleList() {
