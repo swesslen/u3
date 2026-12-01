@@ -7,6 +7,7 @@ public class Motorcycle extends Products {
     private Colour secondaryColour;
 
     public Motorcycle() {
+        super("Not specified");
         engineSize = EngineSize.cc_50;
         type = McType.naked;
         primaryColour = Colour.unpainted;
@@ -14,11 +15,13 @@ public class Motorcycle extends Products {
     }
 
     public Motorcycle(
+            String productType,
             EngineSize engineSize,
             McType type,
             Colour primaryColour,
             Colour secondaryColour
     ) {
+        super(productType);
         this.engineSize = engineSize;
         this.type = type;
         this.primaryColour = primaryColour;

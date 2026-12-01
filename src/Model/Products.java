@@ -1,17 +1,25 @@
 package Model;
 
 public class Products {
-    private boolean productIsMc;
+    private String productType;
+
 
     public Products() {
-
+        this.productType = "Not specified";
     }
 
-    public Products(boolean productIsMc) {
-        this.productIsMc = productIsMc;
+    public Products(String productType) {
+        this.productType = productType;
     }
 
-    public boolean getProductIsMc() {
-        return this.productIsMc;
+    public void setProductType(String productType) {
+        if (productType.equals("mc")) {
+            this.productType = productType;
+        } else if (productType.equals("accessories")) {
+            this.productType = productType;
+        } else {
+            this.productType = "Not specified";
+        }
     }
+
 }

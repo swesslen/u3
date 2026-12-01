@@ -55,11 +55,12 @@ public class CustomBikeFrame extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if(e.getSource() == saveButton){
+            String productType = "mc";
             String engineSize = (String) engineSizeBox.getSelectedItem();
             String type = (String) typeBox.getSelectedItem();
             String primaryColour = (String) primaryColourBox.getSelectedItem();
             String secondaryColour = (String) secondaryColourBox.getSelectedItem();
-            controller.createMotorcycle(engineSize, type, primaryColour, secondaryColour);
+            controller.createMotorcycle(productType, engineSize, type, primaryColour, secondaryColour);
         }
     }
 }

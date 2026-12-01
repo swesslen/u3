@@ -197,11 +197,13 @@ public class Controller {
         return result;
     }
 
-    public void createMotorcycle(String engineSize,
+    public void createMotorcycle(String productType,
+                                 String engineSize,
                                  String type,
                                  String primaryColour,
                                  String secondaryColour){
         Motorcycle mc = new Motorcycle(
+                productType = "mc",
                 EngineSize.valueOf("cc_" + engineSize.replace("cc", "")),
                 McType.valueOf(type),
                 Colour.valueOf(primaryColour),
