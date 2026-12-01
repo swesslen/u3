@@ -10,7 +10,7 @@ public class Controller {
     private MainFrame view;
     private CustomBikeFrame newBikeType;
     private ButtonType currentLeftMenu = ButtonType.NoChoice;
-    private AvailableMotorcycles availableMotorcycles;
+    private AvailableProducts availableProducts;
     private String [] mcMenuString; // for test purposes only
     private String [] accessoriesMenuString; // for test purposes only
     private String [] orderHistoryMenuString; // for test purposes only
@@ -20,7 +20,7 @@ public class Controller {
     private int nbrOfOrders = 0; // for test purposes only
 
     public Controller() {
-        availableMotorcycles = new AvailableMotorcycles();
+        availableProducts = new AvailableProducts();
         view = new MainFrame(1000, 500, this);
         loadStringTestValues(); //for test purposes - remove when not needed more
         view.enableAllButtons();
@@ -94,7 +94,7 @@ public class Controller {
         if (selectionIndex != -1 && nbrOfOrders < currentOrderArray.length){ // if something is selected in the left menu list
             switch (currentLeftMenu) { //This might need to change depending on architecture
                 case Motorcycles:
-                    Motorcycle mc = availableMotorcycles.getMotorcycle(selectionIndex);
+                    Motorcycle mc = availableProducts.getMotorcycle(selectionIndex);
                     currentOrderArray[nbrOfOrders] = mc.toString();
                     costCurrentOrder += mc.getTotalPrice();
                     break;
@@ -122,7 +122,7 @@ public class Controller {
 
     public void setToMotorcycleMenu() {
         currentLeftMenu = ButtonType.Motorcycles;
-        view.populateLeftPanel(availableMotorcycles.getMotorcycleList());
+        view.populateLeftPanel(availableProducts.getMotorcycleList());
         view.populateRightPanel(currentOrderArray); //update left panel with new item - this takes a shortcut in updating the entire information in the panel not just adds to the end
         view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
         view.enableAllButtons();
@@ -208,7 +208,7 @@ public class Controller {
                 Colour.valueOf(secondaryColour)
         );
 
-        availableMotorcycles.addMotorcycle(mc);
+        availableProducts.addMotorcycle(mc);
 
         setToMotorcycleMenu();
 
