@@ -1,6 +1,6 @@
 package Model;
 
-public class Motorcycle {
+public class Motorcycle extends Products {
     private EngineSize engineSize;
     private McType type;
     private Colour primaryColour;
