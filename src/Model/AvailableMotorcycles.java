@@ -30,37 +30,4 @@ public class AvailableMotorcycles {
 
         return result;
     }
-
-    Motorcycle standardMc1 = new Motorcycle(
-            "mc",
-            EngineSize.cc_650,
-            McType.touring,
-            Colour.yellow,
-            Colour.yellow
-    );
-
-    Motorcycle standardMc2 = new Motorcycle(
-            "mc",
-            EngineSize.cc_50,
-            McType.scooter,
-            Colour.blue,
-            Colour.white
-    );
-
-    Motorcycle standardMc3 = new Motorcycle(
-            "mc",
-            EngineSize.cc_950,
-            McType.sport,
-            Colour.red,
-            Colour.red
-    );
-
-    Motorcycle standardMc4 = new Motorcycle(
-            "mc",
-            EngineSize.cc_400,
-            McType.naked,
-            Colour.unpainted,
-            Colour.black
-    );
-
 }

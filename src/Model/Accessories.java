@@ -13,4 +13,13 @@ public class Accessories extends Products {
         this.price = price;
         this.name = name;
     }
+
+    public int getPrice() {
+        return this.price;
+    }
+
+    @Override
+    public String toString() {
+        return name + ", " + price + " kr";
+    }
 }

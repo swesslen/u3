@@ -24,12 +24,14 @@ public class Controller {
         availableMotorcycles = new AvailableMotorcycles();
         availableAccessories = new AvailableAccessories();
         view = new MainFrame(1000, 500, this);
-        loadStringTestValues(); //for test purposes - remove when not needed more
+        // loadStringTestValues(); //for test purposes - remove when not needed more
+        addStandardItems();
         view.enableAllButtons();
         view.disableAddMenuButton();
         view.disableViewSelectedOrderButton();
     }
 
+    /*
     //This method is only used for test purposes - remove when no longer needed
     private void loadStringTestValues() {
         mcMenuString = new String[10];
@@ -55,6 +57,7 @@ public class Controller {
         order1Simulation[3] = "Hjälm Pris11";
 
     }
+    */
 
     //This method is called by class MinFrame when a button in teh GUI is pressed
     public void buttonPressed(ButtonType button){
@@ -101,7 +104,9 @@ public class Controller {
                     costCurrentOrder += mc.getTotalPrice();
                     break;
                 case Accessories:
-                    currentOrderArray[nbrOfOrders] = accessoriesMenuString[selectionIndex].toString(); //see comment for case above
+                    Accessories item = availableAccessories.getItem(selectionIndex);
+                    currentOrderArray[nbrOfOrders] = item.toString(); //see comment for case above
+                    costCurrentOrder += item.getPrice();
                     break;
             }
             nbrOfOrders++; //for test purposes - need to be removed or changed when model for handling orders is implemented
@@ -134,7 +139,7 @@ public class Controller {
 
     public void setToAccessoriesMenu() {
         currentLeftMenu = ButtonType.Accessories;
-        view.populateLeftPanel(accessoriesMenuString);
+        view.populateLeftPanel(availableAccessories.getAccessoriesList());
         view.populateRightPanel(currentOrderArray); //update left panel with new item - this takes a shortcut in updating the entire information in the panel not just adds to the end
         view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
         view.enableAllButtons();
@@ -205,7 +210,7 @@ public class Controller {
                                  String primaryColour,
                                  String secondaryColour){
         Motorcycle mc = new Motorcycle(
-                productType = "mc",
+                "mc",
                 EngineSize.valueOf("cc_" + engineSize.replace("cc", "")),
                 McType.valueOf(type),
                 Colour.valueOf(primaryColour),
@@ -217,16 +222,64 @@ public class Controller {
         setToMotorcycleMenu();
 
     }
-    
 
-    Accessories helmet = new Accessories(AccessoriesList.Helmet.getPrice(), AccessoriesList.Helmet.getName());
-    Accessories sidebag = new Accessories(AccessoriesList.Sidebag.getPrice(), AccessoriesList.Sidebag.getName());
-    Accessories gloves = new Accessories(AccessoriesList.Gloves.getPrice(), AccessoriesList.Gloves.getName());
-    Accessories backprotection = new Accessories(AccessoriesList.Backprotection.getPrice(), AccessoriesList.Backprotection.getName());
-    Accessories backpack = new Accessories(AccessoriesList.Backpack.getPrice(), AccessoriesList.Backpack.getName());
-    Accessories boots = new Accessories(AccessoriesList.Boots.getPrice(), AccessoriesList.Boots.getName());
-    Accessories jacket = new Accessories(AccessoriesList.Jacket.getPrice(), AccessoriesList.Jacket.getName());
-    Accessories pants = new Accessories(AccessoriesList.Pants.getPrice(), AccessoriesList.Pants.getName());
+    public void addStandardItems() {
+        Motorcycle standardMc1 = new Motorcycle(
+                "mc",
+                EngineSize.cc_650,
+                McType.touring,
+                Colour.yellow,
+                Colour.yellow
+        );
+        availableMotorcycles.addMotorcycle(standardMc1);
+
+        Motorcycle standardMc2 = new Motorcycle(
+                "mc",
+                EngineSize.cc_50,
+                McType.scooter,
+                Colour.blue,
+                Colour.white
+        );
+        availableMotorcycles.addMotorcycle(standardMc2);
+
+        Motorcycle standardMc3 = new Motorcycle(
+                "mc",
+                EngineSize.cc_950,
+                McType.sport,
+                Colour.red,
+                Colour.red
+        );
+        availableMotorcycles.addMotorcycle(standardMc3);
+
+        Motorcycle standardMc4 = new Motorcycle(
+                "mc",
+                EngineSize.cc_400,
+                McType.naked,
+                Colour.unpainted,
+                Colour.black
+        );
+        availableMotorcycles.addMotorcycle(standardMc4);
+
+        Accessories helmet = new Accessories(AccessoriesList.Helmet.getPrice(), AccessoriesList.Helmet.getName());
+        availableAccessories.addAccessories(helmet);
+        Accessories sidebag = new Accessories(AccessoriesList.Sidebag.getPrice(), AccessoriesList.Sidebag.getName());
+        availableAccessories.addAccessories(sidebag);
+        Accessories gloves = new Accessories(AccessoriesList.Gloves.getPrice(), AccessoriesList.Gloves.getName());
+        availableAccessories.addAccessories(gloves);
+        Accessories backProtection = new Accessories(AccessoriesList.Backprotection.getPrice(), AccessoriesList.Backprotection.getName());
+        availableAccessories.addAccessories(backProtection);
+        Accessories backpack = new Accessories(AccessoriesList.Backpack.getPrice(), AccessoriesList.Backpack.getName());
+        availableAccessories.addAccessories(backpack);
+        Accessories boots = new Accessories(AccessoriesList.Boots.getPrice(), AccessoriesList.Boots.getName());
+        availableAccessories.addAccessories(boots);
+        Accessories jacket = new Accessories(AccessoriesList.Jacket.getPrice(), AccessoriesList.Jacket.getName());
+        availableAccessories.addAccessories(jacket);
+        Accessories pants = new Accessories(AccessoriesList.Pants.getPrice(), AccessoriesList.Pants.getName());
+        availableAccessories.addAccessories(pants);
+    }
+
+
+
 
 
 
