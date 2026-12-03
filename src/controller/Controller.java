@@ -224,6 +224,12 @@ public class Controller {
     }
 
     public void addStandardItems() {
+        mcMenuString = new String[10];
+        accessoriesMenuString = new String[10];
+        orderHistoryMenuString = new String[10];
+        order1Simulation = new String[10];
+        currentOrderArray = new String[10];
+
         Motorcycle standardMc1 = new Motorcycle(
                 "mc",
                 EngineSize.cc_650,
@@ -262,18 +268,25 @@ public class Controller {
 
         Accessories helmet = new Accessories(AccessoriesList.Helmet.getPrice(), AccessoriesList.Helmet.getName());
         availableAccessories.addAccessories(helmet);
+
         Accessories sidebag = new Accessories(AccessoriesList.Sidebag.getPrice(), AccessoriesList.Sidebag.getName());
         availableAccessories.addAccessories(sidebag);
+
         Accessories gloves = new Accessories(AccessoriesList.Gloves.getPrice(), AccessoriesList.Gloves.getName());
         availableAccessories.addAccessories(gloves);
+
         Accessories backProtection = new Accessories(AccessoriesList.Backprotection.getPrice(), AccessoriesList.Backprotection.getName());
         availableAccessories.addAccessories(backProtection);
+
         Accessories backpack = new Accessories(AccessoriesList.Backpack.getPrice(), AccessoriesList.Backpack.getName());
         availableAccessories.addAccessories(backpack);
+
         Accessories boots = new Accessories(AccessoriesList.Boots.getPrice(), AccessoriesList.Boots.getName());
         availableAccessories.addAccessories(boots);
+
         Accessories jacket = new Accessories(AccessoriesList.Jacket.getPrice(), AccessoriesList.Jacket.getName());
         availableAccessories.addAccessories(jacket);
+
         Accessories pants = new Accessories(AccessoriesList.Pants.getPrice(), AccessoriesList.Pants.getName());
         availableAccessories.addAccessories(pants);
     }
