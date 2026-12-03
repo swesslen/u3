@@ -60,7 +60,8 @@ public class Motorcycle extends Products {
         return secondaryColour;
     }
 
-    public int getTotalPrice() {
+    @Override
+    public int getPrice() {
         return engineSize.getPrice()
                 + type.getPrice()
                 + primaryColour.getPrice()
@@ -72,6 +73,6 @@ public class Motorcycle extends Products {
         return engineSize + ", " + type
                 + ", primary: " + primaryColour
                 + ", secondary: " + secondaryColour
-                + ", " + getTotalPrice() + " kr";
+                + ", " + getPrice() + " kr";
     }
 }

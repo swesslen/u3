@@ -1,6 +1,6 @@
 package Model;
 
-public class Products {
+public abstract class Products {
     private String productType;
 
 
@@ -11,6 +11,8 @@ public class Products {
     public Products(String productType) {
         this.productType = productType;
     }
+
+    public abstract int getPrice();
 
     public void setProductType(String productType) {
         if (productType.equals("mc")) {

@@ -101,7 +101,7 @@ public class Controller {
                 case Motorcycles:
                     Motorcycle mc = availableMotorcycles.getMotorcycle(selectionIndex);
                     currentOrderArray[nbrOfOrders] = mc.toString();
-                    costCurrentOrder += mc.getTotalPrice();
+                    costCurrentOrder += mc.getPrice();
                     break;
                 case Accessories:
                     Accessories item = availableAccessories.getItem(selectionIndex);
@@ -266,28 +266,28 @@ public class Controller {
         );
         availableMotorcycles.addMotorcycle(standardMc4);
 
-        Accessories helmet = new Accessories(AccessoriesList.Helmet.getPrice(), AccessoriesList.Helmet.getName());
+        Accessories helmet = new Accessories("item", AccessoriesList.Helmet.getPrice(), AccessoriesList.Helmet.getName());
         availableAccessories.addAccessories(helmet);
 
-        Accessories sidebag = new Accessories(AccessoriesList.Sidebag.getPrice(), AccessoriesList.Sidebag.getName());
+        Accessories sidebag = new Accessories("item", AccessoriesList.Sidebag.getPrice(), AccessoriesList.Sidebag.getName());
         availableAccessories.addAccessories(sidebag);
 
-        Accessories gloves = new Accessories(AccessoriesList.Gloves.getPrice(), AccessoriesList.Gloves.getName());
+        Accessories gloves = new Accessories("item", AccessoriesList.Gloves.getPrice(), AccessoriesList.Gloves.getName());
         availableAccessories.addAccessories(gloves);
 
-        Accessories backProtection = new Accessories(AccessoriesList.Backprotection.getPrice(), AccessoriesList.Backprotection.getName());
+        Accessories backProtection = new Accessories("item", AccessoriesList.Backprotection.getPrice(), AccessoriesList.Backprotection.getName());
         availableAccessories.addAccessories(backProtection);
 
-        Accessories backpack = new Accessories(AccessoriesList.Backpack.getPrice(), AccessoriesList.Backpack.getName());
+        Accessories backpack = new Accessories("item", AccessoriesList.Backpack.getPrice(), AccessoriesList.Backpack.getName());
         availableAccessories.addAccessories(backpack);
 
-        Accessories boots = new Accessories(AccessoriesList.Boots.getPrice(), AccessoriesList.Boots.getName());
+        Accessories boots = new Accessories("item", AccessoriesList.Boots.getPrice(), AccessoriesList.Boots.getName());
         availableAccessories.addAccessories(boots);
 
-        Accessories jacket = new Accessories(AccessoriesList.Jacket.getPrice(), AccessoriesList.Jacket.getName());
+        Accessories jacket = new Accessories("item", AccessoriesList.Jacket.getPrice(), AccessoriesList.Jacket.getName());
         availableAccessories.addAccessories(jacket);
 
-        Accessories pants = new Accessories(AccessoriesList.Pants.getPrice(), AccessoriesList.Pants.getName());
+        Accessories pants = new Accessories("item", AccessoriesList.Pants.getPrice(), AccessoriesList.Pants.getName());
         availableAccessories.addAccessories(pants);
     }
 

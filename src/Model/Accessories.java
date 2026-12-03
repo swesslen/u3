@@ -5,11 +5,13 @@ public class Accessories extends Products {
     private String name;
 
     public Accessories() {
+        super("item");
         this.price = 0;
         this.name = "Not available";
     }
 
-    public Accessories(int price, String name) {
+    public Accessories(String productType, int price, String name) {
+        super("item");
         this.price = price;
         this.name = name;
     }
