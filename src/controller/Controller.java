@@ -12,17 +12,12 @@ public class Controller {
     private ButtonType currentLeftMenu = ButtonType.NoChoice;
     private AvailableMotorcycles availableMotorcycles;
     private AvailableAccessories availableAccessories;
-    private String [] mcMenuString; // for test purposes only
-    private String [] accessoriesMenuString; // for test purposes only
-    private String [] orderHistoryMenuString; // for test purposes only
-    private String [] order1Simulation; // for test purposes only
-    private String [] currentOrderArray; // for test purposes only
-    private double costCurrentOrder = 0;
-    private int nbrOfOrders = 0; // for test purposes only
+    private OrderManager orderManager;
 
     public Controller() {
         availableMotorcycles = new AvailableMotorcycles();
         availableAccessories = new AvailableAccessories();
+        orderManager = new OrderManager();
         view = new MainFrame(1000, 500, this);
         // loadStringTestValues(); //for test purposes - remove when not needed more
         addStandardItems();
@@ -93,45 +88,50 @@ public class Controller {
         }
     }
 
+    private void updateCurrentOrder(){
+        Order order = orderManager.getCurrentOrder();
+        view.populateRightPanel(order.getProductList());
+        view.setTextCostLabelRightPanel("Total Cost: " + order.getTotalPrice() + " kr");
+        view.setTextCostLabelRightPanel("Current Order");
+    }
+
     public void addItemToOrder(int selectionIndex) {
-        System.out.println("Index selection left panel: " + selectionIndex); //for test purposes  - remove when not needed
-
-        if (selectionIndex != -1 && nbrOfOrders < currentOrderArray.length){ // if something is selected in the left menu list
-            switch (currentLeftMenu) { //This might need to change depending on architecture
-                case Motorcycles:
-                    Motorcycle mc = availableMotorcycles.getMotorcycle(selectionIndex);
-                    currentOrderArray[nbrOfOrders] = mc.toString();
-                    costCurrentOrder += mc.getPrice();
-                    break;
-                case Accessories:
-                    Accessories item = availableAccessories.getItem(selectionIndex);
-                    currentOrderArray[nbrOfOrders] = item.toString(); //see comment for case above
-                    costCurrentOrder += item.getPrice();
-                    break;
-            }
-            nbrOfOrders++; //for test purposes - need to be removed or changed when model for handling orders is implemented
-            // costCurrentOrder = costCurrentOrder + 100; //for test purposes - replace with calculation of cost when how orders are handled is implemented in model
-            view.populateRightPanel(currentOrderArray); //update left panel with new item - this takes a shortcut in updating the entire information in the panel not just adds to the end
-            view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
+        if (selectionIndex == -1){
+            return;
         }
+        switch (currentLeftMenu){
+            case Motorcycles:
+                orderManager.addProduct(availableMotorcycles.getMotorcycle(selectionIndex));
+                break;
 
+            case Accessories:
+                orderManager.addProduct(availableAccessories.getItem(selectionIndex));
+                break;
+
+            default:
+                return;
+        }
+        updateCurrentOrder();
     }
 
     public void viewSelectedOrder(int selectionIndex){
-        System.out.println("Index selection left panel: " + selectionIndex); //for test purposes  - remove when not needed
-
-        if ((selectionIndex != -1) && currentLeftMenu==ButtonType.OrderHistory){
-            costCurrentOrder = 100; //for test purposes - replace with calculation of cost when how orders are handled is implemented in model
-            view.populateRightPanel(order1Simulation); //update left panel with order details - this takes a shortcut in updating the entire information in the panel not just adds to the end
-            view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
+        if (currentLeftMenu != ButtonType.OrderHistory){
+            return;
         }
+        Order order = orderManager.getOrder(selectionIndex);
+        if (order != null){
+            view.populateRightPanel(order.getProductList());
+            view.setTextCostLabelRightPanel("Total Cost: " + order.getTotalPrice() + " kr");
+            view.setTextTitleLabelRightPanel("Order " + order.getOrderID());
+        }
+
     }
 
     public void setToMotorcycleMenu() {
         currentLeftMenu = ButtonType.Motorcycles;
         view.populateLeftPanel(availableMotorcycles.getMotorcycleList());
-        view.populateRightPanel(currentOrderArray); //update left panel with new item - this takes a shortcut in updating the entire information in the panel not just adds to the end
-        view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
+        updateCurrentOrder();
+        //view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
         view.enableAllButtons();
         view.disableMotorcycleMenuButton();
         view.disableViewSelectedOrderButton();
@@ -140,8 +140,8 @@ public class Controller {
     public void setToAccessoriesMenu() {
         currentLeftMenu = ButtonType.Accessories;
         view.populateLeftPanel(availableAccessories.getAccessoriesList());
-        view.populateRightPanel(currentOrderArray); //update left panel with new item - this takes a shortcut in updating the entire information in the panel not just adds to the end
-        view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
+        updateCurrentOrder();
+        //view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
         view.enableAllButtons();
         view.disablePerUnitItemMenuButton();
         view.disableViewSelectedOrderButton();
@@ -150,7 +150,12 @@ public class Controller {
     public void setToOrderHistoryMenu() {
         currentLeftMenu = ButtonType.OrderHistory;
         view.clearRightPanel();
-        view.populateLeftPanel(orderHistoryMenuString);
+        view.populateLeftPanel(orderManager.getOrderHistory());
+
+        view.populateRightPanel(new String[0]);
+        view.setTextCostLabelRightPanel("");
+        view.setTextTitleLabelRightPanel("Order History: ");
+
         view.enableAllButtons();
         view.disableAddMenuButton();
         view.disableOrderButton();
@@ -163,14 +168,9 @@ public class Controller {
     }
 
     public void placeOrder() {
-        System.out.println("Pressed Order to create a new order"); //for test purposes - remove when not needed more
-        currentOrderArray = new String[10];  // for test purposes - remove when not needed more
-        costCurrentOrder = 0;
-        view.clearRightPanel(); //Removes information from right panel in GUI
-        view.setTextCostLabelRightPanel("TOTAL COST: 0");
-        view.enableAllButtons();
-        view.disableAddMenuButton();
-        view.disableViewSelectedOrderButton();
+        if (orderManager.placeOrder()){
+            updateCurrentOrder();
+        }
     }
     /*
     Gets all values to controller from model enumerations.
@@ -224,11 +224,6 @@ public class Controller {
     }
 
     public void addStandardItems() {
-        mcMenuString = new String[10];
-        accessoriesMenuString = new String[10];
-        orderHistoryMenuString = new String[10];
-        order1Simulation = new String[10];
-        currentOrderArray = new String[10];
 
         Motorcycle standardMc1 = new Motorcycle(
                 "mc",
