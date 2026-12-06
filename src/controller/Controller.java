@@ -1,3 +1,4 @@
+
 package controller;
 
 //only imports what is strictly necessary from view-package
@@ -6,6 +7,14 @@ import view.CustomBikeFrame;
 import view.MainFrame;
 import view.ButtonType;
 
+/**
+ * @author Benjamin Af Forselles
+ * @author Simon Wesslen
+ * Acts as the controller in the MVC architecture and manages
+ * communication between the model and the view.
+ * Responsible for handling user interactions, managing orders,
+ * available products and updating the graphical user interface.
+ */
 public class Controller {
     private MainFrame view;
     private CustomBikeFrame newBikeType;
@@ -14,6 +23,12 @@ public class Controller {
     private AvailableAccessories availableAccessories;
     private OrderManager orderManager;
 
+    /**
+     * Initializes the model and view components, loads standard
+     * products and configures the initial state of the GUI.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public Controller() {
         availableMotorcycles = new AvailableMotorcycles();
         availableAccessories = new AvailableAccessories();
@@ -26,35 +41,13 @@ public class Controller {
         view.disableViewSelectedOrderButton();
     }
 
-    /*
-    //This method is only used for test purposes - remove when no longer needed
-    private void loadStringTestValues() {
-        mcMenuString = new String[10];
-        accessoriesMenuString = new String[10];
-        orderHistoryMenuString = new String[10];
-        order1Simulation = new String[10];
-        currentOrderArray = new String[10];
-
-        mcMenuString[0] = "mc0, storlek: 350 cc, typ: Naked, colour1, colour2, Pris0";
-        mcMenuString[1] = "mc1, storlek: 500 cc, typ: Cruiser,  colour1, colour2, Pris1";
-        mcMenuString[2] = "mc2, storlek: 650 cc, typ: Sport,  colour1, colour2, Pris2";
-        mcMenuString[3] = "mc3, storlek: 800 cc, typ: Touring,  colour1, colour2, Pris3";
-
-        accessoriesMenuString[0] = "Hjälm, Pris11";
-        accessoriesMenuString[1] = "Sidoväska, Pris22";
-
-        orderHistoryMenuString[0] = "order1: kostnad:100";
-        orderHistoryMenuString[1] = "order2: kostand:200";
-
-        order1Simulation[0] = "Order 1";
-        order1Simulation[1] = "mc1 Pris1";
-        order1Simulation[2] = "mc2 Pris2";
-        order1Simulation[3] = "Hjälm Pris11";
-
-    }
-    */
-
-    //This method is called by class MinFrame when a button in teh GUI is pressed
+    /**
+     * Handles button interactions and calls the corresponding method.
+     *
+     * @param button the type of button pressed by the user
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void buttonPressed(ButtonType button){
 
         switch (button) {
@@ -88,6 +81,12 @@ public class Controller {
         }
     }
 
+    /**
+     * Updates the right panel with the products and information
+     * of the current order.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     private void updateCurrentOrder(){
         Order order = orderManager.getCurrentOrder();
         view.populateRightPanel(order.getProductList());
@@ -95,6 +94,14 @@ public class Controller {
         view.setTextCostLabelRightPanel("Current Order");
     }
 
+    /**
+     * Adds the selected product to the current order
+     * based on the active menu.
+     *
+     * @param selectionIndex the index of the selected product
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void addItemToOrder(int selectionIndex) {
         if (selectionIndex == -1){
             return;
@@ -114,6 +121,14 @@ public class Controller {
         updateCurrentOrder();
     }
 
+    /**
+     * Displays the products, total price and ID of a selected
+     * order from the order history.
+     *
+     * @param selectionIndex the index of the selected order
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void viewSelectedOrder(int selectionIndex){
         if (currentLeftMenu != ButtonType.OrderHistory){
             return;
@@ -127,6 +142,12 @@ public class Controller {
 
     }
 
+    /**
+     * Displays available motorcycles and updates the GUI
+     * for motorcycle selection.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void setToMotorcycleMenu() {
         currentLeftMenu = ButtonType.Motorcycles;
         view.populateLeftPanel(availableMotorcycles.getMotorcycleList());
@@ -137,6 +158,12 @@ public class Controller {
         view.disableViewSelectedOrderButton();
     }
 
+    /**
+     * Displays available accessories and updates the GUI
+     * for accessory selection.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void setToAccessoriesMenu() {
         currentLeftMenu = ButtonType.Accessories;
         view.populateLeftPanel(availableAccessories.getAccessoriesList());
@@ -147,6 +174,12 @@ public class Controller {
         view.disableViewSelectedOrderButton();
     }
 
+    /**
+     * Displays the order history and configures the GUI
+     * for viewing previous orders.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void setToOrderHistoryMenu() {
         currentLeftMenu = ButtonType.OrderHistory;
         view.clearRightPanel();
@@ -161,20 +194,35 @@ public class Controller {
         view.disableOrderButton();
     }
 
+    /**
+     * Opens the window for creating a custom motorcycle.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void addNewMotorcycle() {
         newBikeType = new CustomBikeFrame(this);
         //For grade VG: Add more code to save the new motorcycle and update menu.
         view.enableAllButtons();
     }
 
+    /**
+     * Attempts to place the current order and updates
+     * the GUI if successful.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void placeOrder() {
         if (orderManager.placeOrder()){
             updateCurrentOrder();
         }
     }
-    /*
-    Gets all values to controller from model enumerations.
-    For GUI functions.
+
+    /**
+     * Converts the available engine sizes into strings for the GUI.
+     *
+     * @return an array of available engine sizes
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
      */
     public String[] getEngineSizes(){
         EngineSize[] sizes = EngineSize.values();
@@ -186,6 +234,13 @@ public class Controller {
         return result;
     }
 
+    /**
+     * Converts the available motorcycle types into strings for the GUI.
+     *
+     * @return an array of available motorcycle types
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public String[] getMcType(){
         McType[] types = McType.values();
         String[] result = new String[types.length];
@@ -196,6 +251,13 @@ public class Controller {
         return result;
     }
 
+    /**
+     * Converts the available colours into strings for the GUI.
+     *
+     * @return an array of available colours
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public String[] getColour(){
         Colour[] colours = Colour.values();
         String[] result = new String[colours.length];
@@ -206,6 +268,18 @@ public class Controller {
         return result;
     }
 
+    /**
+     * Creates a custom motorcycle from the selected specifications,
+     * adds it to the available motorcycles and updates the menu.
+     *
+     * @param productType the product type, currently unused
+     * @param engineSize the selected engine displacement
+     * @param type the selected motorcycle type
+     * @param primaryColour the selected primary colour
+     * @param secondaryColour the selected secondary colour
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void createMotorcycle(String productType,
                                  String engineSize,
                                  String type,
@@ -225,6 +299,12 @@ public class Controller {
 
     }
 
+    /**
+     * Creates and registers the predefined motorcycles
+     * and accessories available when the application starts.
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
     public void addStandardItems() {
 
         Motorcycle standardMc1 = new Motorcycle(
