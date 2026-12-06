@@ -10,7 +10,6 @@ import java.awt.event.ActionListener;
 
 public class CustomBikeFrame extends JFrame implements ActionListener {
     private JPanel mainPanel;
-
     private Controller controller;
     private JComboBox<String> engineSizeBox;
     private JComboBox<String> typeBox;
