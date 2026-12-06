@@ -185,6 +185,7 @@ public class Controller {
         }
         return result;
     }
+
     public String[] getMcType(){
         McType[] types = McType.values();
         String[] result = new String[types.length];
@@ -194,6 +195,7 @@ public class Controller {
         }
         return result;
     }
+
     public String[] getColour(){
         Colour[] colours = Colour.values();
         String[] result = new String[colours.length];
