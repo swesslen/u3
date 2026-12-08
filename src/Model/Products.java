@@ -51,7 +51,7 @@ public abstract class Products {
     public void setProductType(String productType) {
         if (productType.equals("mc")) {
             this.productType = productType;
-        } else if (productType.equals("accessories")) {
+        } else if (productType.equals("item")) {
             this.productType = productType;
         } else {
             this.productType = "Not specified";
