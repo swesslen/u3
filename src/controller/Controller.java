@@ -91,7 +91,6 @@ public class Controller {
         Order order = orderManager.getCurrentOrder();
         view.populateRightPanel(order.getProductList());
         view.setTextCostLabelRightPanel("Total Cost: " + order.getTotalPrice() + " kr");
-        view.setTextCostLabelRightPanel("Current Order");
     }
 
     /**
@@ -109,13 +108,16 @@ public class Controller {
         switch (currentLeftMenu){
             case Motorcycles:
                 orderManager.addProduct(availableMotorcycles.getMotorcycle(selectionIndex));
+                updateCurrentOrder();
                 break;
 
             case Accessories:
                 orderManager.addProduct(availableAccessories.getItem(selectionIndex));
+                updateCurrentOrder();
                 break;
 
             default:
+                updateCurrentOrder();
                 return;
         }
         updateCurrentOrder();
