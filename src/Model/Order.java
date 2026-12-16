@@ -34,10 +34,30 @@ public class Order {
      * @author Simon Wesslen
      */
     public void addProducts(Products product){
-        if ((product != null) && (count < products.length)) {
+        if (product != null) {
+            if (count == products.length) {
+                increaseArraySize();
+            }
             products[count] = product;
             count++;
         }
+    }
+
+    /**
+     * Doubles the capacity of the procuct array while
+     * preserving all existing products
+     *
+     * @author Benjamin af Forselles
+     * @author Simon Wesslen
+     */
+    private void increaseArraySize() {
+        Products[] newArray = new Products[products.length * 2];
+
+        for (int i = 0; i < count; i++) {
+            newArray[i] = products[i];
+        }
+
+        products = newArray;
     }
 
     /**

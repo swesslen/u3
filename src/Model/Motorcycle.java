@@ -9,7 +9,7 @@ package Model;
  * price based on engine size, motorcycle type and colours.
  */
 public class Motorcycle extends Products {
-    private EngineSize engineSize;
+    private int engineSize;
     private McType type;
     private Colour primaryColour;
     private Colour secondaryColour;
@@ -21,7 +21,7 @@ public class Motorcycle extends Products {
      */
     public Motorcycle() {
         super("Not specified");
-        engineSize = EngineSize.cc_50;
+        engineSize = 50;
         type = McType.naked;
         primaryColour = Colour.unpainted;
         secondaryColour = Colour.unpainted;
@@ -41,13 +41,13 @@ public class Motorcycle extends Products {
      */
     public Motorcycle(
             String productType,
-            EngineSize engineSize,
+            int engineSize,
             McType type,
             Colour primaryColour,
             Colour secondaryColour
     ) {
         super(productType);
-        this.engineSize = engineSize;
+        setEngineSize(engineSize);
         this.type = type;
         this.primaryColour = primaryColour;
         this.secondaryColour = secondaryColour;
@@ -60,8 +60,13 @@ public class Motorcycle extends Products {
      * @author Benjamin Af Forselles
      * @author Simon Wesslen
      */
-    public void setEngineSize(EngineSize engineSize) {
-        this.engineSize = engineSize;
+    public void setEngineSize(int engineSize) {
+        if (engineSize >= 50 && engineSize <= 1500) {
+            this.engineSize = engineSize;
+        } else {
+            this.engineSize = 50;
+        }
+
     }
 
     /**
@@ -104,7 +109,7 @@ public class Motorcycle extends Products {
      * @author Benjamin Af Forselles
      * @author Simon Wesslen
      */
-    public EngineSize getEngineSize() {
+    public int getEngineSize() {
         return engineSize;
     }
 
@@ -142,6 +147,32 @@ public class Motorcycle extends Products {
     }
 
     /**
+     * Returns the engine price based on the engine
+     * displacement of the motorcycle.
+     *
+     * @return the engine price
+     * @author Benjamin Af Forselles
+     * @author Simon Wesslen
+     */
+    private int getEngineSizePrice() {
+        if (engineSize < 125) {
+            return 1000;
+        } else if (engineSize < 250) {
+            return 5000;
+        } else if (engineSize < 400) {
+            return 8000;
+        } else if (engineSize < 650) {
+            return 15000;
+        } else if (engineSize < 800) {
+            return 25000;
+        } else if (engineSize < 950) {
+            return 40000;
+        } else {
+            return 80000;
+        }
+    }
+
+    /**
      * Calculates the total price based on the engine size,
      * motorcycle type and both selected colours.
      *
@@ -151,7 +182,7 @@ public class Motorcycle extends Products {
      */
     @Override
     public int getPrice() {
-        return engineSize.getPrice()
+        return getEngineSizePrice()
                 + type.getPrice()
                 + primaryColour.getPrice()
                 + secondaryColour.getPrice();
@@ -167,7 +198,7 @@ public class Motorcycle extends Products {
      */
     @Override
     public String toString() {
-        return engineSize + ", " + type
+        return engineSize + "cc, " + type
                 + ", primary: " + primaryColour
                 + ", secondary: " + secondaryColour
                 + ", " + getPrice() + " kr";

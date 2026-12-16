@@ -197,13 +197,19 @@ public class Controller {
     }
 
     /**
-     * Opens the window for creating a custom motorcycle.
+     * Opens the custom motorcycle window if it is not
+     * already open. Otherwise, brings the existing
+     * window to the front.
      * @author Benjamin Af Forselles
      * @author Simon Wesslen
      */
     public void addNewMotorcycle() {
-        newBikeType = new CustomBikeFrame(this);
-        //For grade VG: Add more code to save the new motorcycle and update menu.
+        if (newBikeType == null || !newBikeType.isDisplayable()) {
+            newBikeType = new CustomBikeFrame(this);
+        } else {
+            newBikeType.toFront();
+        }
+
         view.enableAllButtons();
     }
 
@@ -217,23 +223,6 @@ public class Controller {
         if (orderManager.placeOrder()){
             updateCurrentOrder();
         }
-    }
-
-    /**
-     * Converts the available engine sizes into strings for the GUI.
-     *
-     * @return an array of available engine sizes
-     * @author Benjamin Af Forselles
-     * @author Simon Wesslen
-     */
-    public String[] getEngineSizes(){
-        EngineSize[] sizes = EngineSize.values();
-        String[] result = new String[sizes.length];
-
-        for (int i = 0; i < sizes.length; i++){
-            result[i] = sizes[i].toString();
-        }
-        return result;
     }
 
     /**
@@ -283,13 +272,13 @@ public class Controller {
      * @author Simon Wesslen
      */
     public void createMotorcycle(String productType,
-                                 String engineSize,
+                                 int engineSize,
                                  String type,
                                  String primaryColour,
                                  String secondaryColour){
         Motorcycle mc = new Motorcycle(
                 "mc",
-                EngineSize.valueOf("cc_" + engineSize.replace("cc", "")),
+                engineSize,
                 McType.valueOf(type),
                 Colour.valueOf(primaryColour),
                 Colour.valueOf(secondaryColour)
@@ -311,7 +300,7 @@ public class Controller {
 
         Motorcycle standardMc1 = new Motorcycle(
                 "mc",
-                EngineSize.cc_650,
+                650,
                 McType.touring,
                 Colour.yellow,
                 Colour.yellow
@@ -320,7 +309,7 @@ public class Controller {
 
         Motorcycle standardMc2 = new Motorcycle(
                 "mc",
-                EngineSize.cc_50,
+                50,
                 McType.scooter,
                 Colour.blue,
                 Colour.white
@@ -329,7 +318,7 @@ public class Controller {
 
         Motorcycle standardMc3 = new Motorcycle(
                 "mc",
-                EngineSize.cc_950,
+                950,
                 McType.sport,
                 Colour.red,
                 Colour.red
@@ -338,7 +327,7 @@ public class Controller {
 
         Motorcycle standardMc4 = new Motorcycle(
                 "mc",
-                EngineSize.cc_400,
+                400,
                 McType.naked,
                 Colour.unpainted,
                 Colour.black
